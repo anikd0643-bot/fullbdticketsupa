@@ -1,0 +1,130 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                   BD TICKETPRO - সম্পূর্ণ ফোল্ডার স্ট্রাকচার                     ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+fullbdticket/ (রুট - GIT রিপো)
+│
+├─ 📄 package.json ★ [Monorepo স্ক্রিপ্ট - রাখবেন!]
+├─ 📄 package-lock.json ★ [npm লক - রাখবেন!]
+│
+├─ 📄 .env.example [টেমপ্লেট - গিটে রাখবেন]
+├─ 📄 .env [আপনার সিক্রেট - .gitignore এ থাকবে]
+│
+├─ 📄 README.md [প্রজেক্ট ডকুমেন্ট]
+├─ 📄 SETUP.md [সেটআপ গাইড]
+│
+├─ 📄 tsconfig.json [বেস TypeScript কনফিগ]
+├─ 📄 .prettierrc [কোড ফরম্যাটিং]
+├─ 📄 .npmrc [npm কনফিগ]
+├─ 📄 .dockerignore [Docker ইগনোর]
+├─ 📄 components.json [shadcn/ui কনফিগ]
+│
+├─ 📁 backend/ [পৃথক npm প্রজেক্ট]
+│  ├─ 📄 package.json [Backend নির্ভরতা]
+│  ├─ 📄 tsconfig.json [Backend TypeScript]
+│  ├─ 📄 .env.example [Backend টেমপ্লেট]
+│  ├─ 📄 .env [Backend সিক্রেট]
+│  ├─ 📄 vercel.json [Vercel ডিপ্লয়মেন্ট]
+│  │
+│  ├─ 📁 server/
+│  │  ├─ 📄 index.ts [Express সার্ভার]
+│  │  ├─ 📁 middleware/ [Auth, CORS]
+│  │  ├─ 📁 routes/ [API endpoints]
+│  │  ├─ 📁 database/ [Supabase migrations]
+│  │  └─ 📁 lib/ [ইউটিলিটি]
+│  │
+│  └─ 📁 node_modules/ [.gitignore]
+│
+├─ 📁 frontend/ [পৃথক npm প্রজেক্ট]
+│  ├─ 📄 package.json [Frontend নির্ভরতা]
+│  ├─ 📄 tsconfig.json [Frontend TypeScript]
+│  ├─ 📄 vite.config.ts [Vite বিল্ড]
+│  ├─ 📄 tailwind.config.ts [TailwindCSS]
+│  ├─ 📄 postcss.config.js [PostCSS]
+│  ├─ 📄 .env.example [Frontend টেমপ্লেট]
+│  ├─ 📄 .env [Frontend সিক্রেট]
+│  ├─ 📄 vercel.json [Vercel ডিপ্লয়মেন্ট]
+│  ├─ 📄 index.html [মেইন HTML]
+│  │
+│  ├─ 📁 public/ [স্ট্যাটিক ফাইল]
+│  │  ├─ robots.txt
+│  │  └─ favicon.ico
+│  │
+│  ├─ 📁 src/
+│  │  ├─ main.tsx [React এন্ট্রি]
+│  │  ├─ App.tsx [মেইন কম্পোনেন্ট]
+│  │  ├─ 📁 components/ [UI কম্পোনেন্ট]
+│  │  ├─ 📁 pages/ [পেজ কম্পোনেন্ট]
+│  │  ├─ 📁 hooks/ [কাস্টম হুক]
+│  │  ├─ 📁 services/ [API সার্ভিস]
+│  │  └─ 📁 lib/ [ইউটিলিটি]
+│  │
+│  └─ 📁 node_modules/ [.gitignore]
+│
+├─ 📁 .git/ [গিট হিস্টরি]
+│
+└─ 📁 node_modules/ [রুট ডেপেন্ডেন্সি - .gitignore]
+
+════════════════════════════════════════════════════════════════════════════
+
+🎯 রুটে কী থাকবে (মুছবেন না):
+   ✅ package.json, package-lock.json
+   ✅ .env, .env.example
+   ✅ README.md, SETUP.md, tsconfig.json
+   ✅ .prettierrc, .npmrc, .dockerignore, components.json
+
+📦 Backend ফোল্ডারে:
+   ✅ নিজস্ব package.json, tsconfig.json
+   ✅ নিজস্ব .env.example এবং .env
+   ✅ server/ ফোল্ডারে সমস্ত কোড
+
+🎨 Frontend ফোল্ডারে:
+   ✅ নিজস্ব package.json, tsconfig.json
+   ✅ Vite, TailwindCSS কনফিগ
+   ✅ নিজস্ব .env.example এবং .env
+   ✅ src/ ফোল্ডারে সমস্ত কোড
+
+════════════════════════════════════════════════════════════════════════════
+
+⚠️ গুরুত্বপূর্ণ নিয়মকানুন:
+
+❌ করবেন না:
+   - Backend বা Frontend আলাদা গিট রিপো
+   - .env গিটে কমিট করা
+   - node_modules গিটে পাঠানো
+   - রুট package.json থেকে ডিপেন্ডেন্সি সরানো
+
+✅ করবেন:
+   - সবকিছু একটি মেইন গিট রিপো এ
+   - প্রতিটি ফোল্ডারে নিজস্ব npm প্রজেক্ট
+   - রুট থেকে উভয়ের স্ক্রিপ্ট চালানো
+   - .env ফাইল .gitignore এ
+
+════════════════════════════════════════════════════════════════════════════
+
+🚀 প্রথম বার চালানোর ধাপ:
+
+1. রুটে যান:
+   cd fullbdticket
+
+2. .env ফাইল তৈরি করুন:
+   cp .env.example .env
+
+3. Backend .env তৈরি করুন:
+   cd backend && cp .env.example .env && cd ..
+
+4. Frontend .env তৈরি করুন:
+   cd frontend && cp .env.example .env && cd ..
+
+5. সব কনফিগ পূরণ করুন (Supabase keys, JWT secret, etc)
+
+6. ডিপেন্ডেন্সি ইনস্টল করুন:
+   npm run install:all
+
+7. Backend চালান (টার্মিনাল ১):
+   npm run dev --prefix backend
+
+8. Frontend চালান (টার্মিনাল ২):
+   npm run dev --prefix frontend
+
+════════════════════════════════════════════════════════════════════════════

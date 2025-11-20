@@ -1,0 +1,1 @@
+{"version":3,"file":"supabase.d.ts","sourceRoot":"","sources":["../../../server/database/supabase.ts"],"names":[],"mappings":"AAWA,eAAO,MAAM,cAAc,mFAAyC,CAAC;AAGrE,eAAO,MAAM,qBAAqB,mFAGjC,CAAC;AAEF,OAAO,EAAE,YAAY,EAAE,MAAM,uBAAuB,CAAC"}
